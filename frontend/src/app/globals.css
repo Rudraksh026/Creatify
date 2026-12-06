@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Creatify design tokens. Values are RGB channels so Tailwind can apply opacity. */
+:root {
+  --bg-main: 11 17 32; /* #0B1120 */
+  --bg-secondary: 17 24 39; /* #111827 */
+  --bg-sidebar: 15 23 42; /* #0F172A */
+  --bg-card: 23 32 51; /* #172033 */
+  --bg-elevated: 30 41 59; /* #1E293B */
+  --violet-primary: 139 92 246; /* #8B5CF6 */
+  --violet-hover: 124 58 237; /* #7C3AED */
+  --violet-soft: 167 139 250; /* #A78BFA */
+  --violet-deep: 109 40 217; /* #6D28D9, derived pressed shade for filled buttons */
+  --text-primary: 248 250 252; /* #F8FAFC */
+  --text-secondary: 203 213 225; /* #CBD5E1 */
+  --text-muted: 148 163 184; /* #94A3B8 */
+  --border: 41 53 72; /* #293548 */
+  --success: 34 197 94; /* #22C55E */
+  --warning: 245 158 11; /* #F59E0B */
+  --error: 239 68 68; /* #EF4444 */
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background: rgb(var(--bg-main));
+  }
+  body {
+    @apply bg-canvas font-sans text-body text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--violet-primary));
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: rgb(var(--violet-primary) / 0.4);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--border)) transparent;
+  }
+}
+
+/* Gentle Ken Burns motion for the demo video preview. */
+@keyframes demo-pan {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(-2%, -1.5%, 0);
+  }
+}
+.demo-pan {
+  animation: demo-pan 8s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .demo-pan {
+    animation: none;
+  }
+}

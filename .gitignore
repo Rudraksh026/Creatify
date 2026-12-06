@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Local environment files; keep example templates
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Generated uploads and runtime output
+uploads/
+backend/uploads/
+backend/node_modules/
+frontend/node_modules/
+frontend/.next/
+
+# Build and test output
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+bun-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,35 @@
+{
+  "name": "creatify-backend",
+  "version": "0.3.0",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "start": "node src/server.js",
+    "seed": "node --env-file-if-exists=.env scripts/seed.js",
+    "smoke": "node scripts/smoke-test.js",
+    "lint": "node --check src/server.js",
+    "ai:models": "node scripts/ai-models.js",
+    "smoke:ai": "node scripts/smoke-ai.js",
+    "fake:openrouter": "node scripts/fake-openrouter.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.1",
+    "morgan": "^1.12.1",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.2",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  }
+}
