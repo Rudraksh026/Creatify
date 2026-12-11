@@ -12,7 +12,9 @@ async function main() {
   await storage.ping();
   await runner.recover();
 
-  const server = app.listen(env.PORT, () => console.log(`Creatify API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`));
+  const server = app.listen(env.PORT, () => {
+    console.log("Creatify API started");
+  });
 
   const shutdown = async (signal) => {
     console.log(`${signal} received, shutting down`);
